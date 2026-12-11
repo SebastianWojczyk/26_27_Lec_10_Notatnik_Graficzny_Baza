@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="db_not_graf" Class="DBDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\db_not_graf.mdf;Integrated Security=True;Connect Timeout=30" SettingsObjectName="_26_27_10_Notatnik_Graficzny_Baza.Properties.Settings" SettingsPropertyName="db_not_grafConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Line" Member="Lines">
+    <Type Name="Line">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StartX" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StartY" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StopX" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StopY" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Color" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PageId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Page_Line" Member="Page" ThisKey="PageId" OtherKey="Id" Type="Page" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Page" Member="Pages">
+    <Type Name="Page">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Association Name="Page_Line" Member="Lines" ThisKey="Id" OtherKey="PageId" Type="Line" />
+    </Type>
+  </Table>
+</Database>
